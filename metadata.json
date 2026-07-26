@@ -1,0 +1,6 @@
+{
+  "name": "MBITS College Bus Tracker",
+  "description": "Real-time MBITS Kothamangalam college bus tracking, driver live GPS, representative QR boarding scanner, fee status verification, and admin transport command center.",
+  "requestFramePermissions": ["geolocation", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

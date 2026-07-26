@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@layer base {
+  input, select, textarea {
+    color: #0f172a;
+  }
+  input::placeholder, textarea::placeholder {
+    color: #64748b;
+    opacity: 1;
+  }
+}

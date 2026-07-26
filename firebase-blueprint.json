@@ -1,0 +1,217 @@
+{
+  "entities": {
+    "users": {
+      "title": "Users",
+      "description": "MBITS College users including Students, Drivers, Representatives, and Admins",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "driver", "representative", "manager", "admin"] },
+        "phone": { "type": "string" },
+        "avatar": { "type": "string" },
+        "studentId": { "type": "string" },
+        "department": { "type": "string" },
+        "semester": { "type": "string" },
+        "assignedBusNumber": { "type": "string" },
+        "assignedBusId": { "type": "string" },
+        "boardingStop": { "type": "string" },
+        "qrCodeData": { "type": "string" },
+        "feeStatus": { "type": "string", "enum": ["paid", "pending", "overdue"] },
+        "feeAmountDue": { "type": "number" },
+        "feeDueDate": { "type": "string" },
+        "feeRemark": { "type": "string" },
+        "driverId": { "type": "string" },
+        "dlNumber": { "type": "string" },
+        "dlExpiryDate": { "type": "string" },
+        "licenseCategory": { "type": "string" },
+        "govId": { "type": "string" },
+        "dlPhotoFrontUrl": { "type": "string" },
+        "dlPhotoBackUrl": { "type": "string" },
+        "selfieUrl": { "type": "string" },
+        "verificationStatus": { "type": "string", "enum": ["pending", "approved", "rejected", "suspended"] },
+        "rejectionReason": { "type": "string" },
+        "verificationDate": { "type": "string" },
+        "repId": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "name", "email", "role"]
+    },
+    "buses": {
+      "title": "Buses",
+      "description": "Live GPS tracking and status for MBITS college buses",
+      "type": "object",
+      "properties": {
+        "busNumber": { "type": "string" },
+        "registrationNumber": { "type": "string" },
+        "driverId": { "type": "string" },
+        "driverName": { "type": "string" },
+        "driverPhone": { "type": "string" },
+        "repId": { "type": "string" },
+        "repName": { "type": "string" },
+        "routeId": { "type": "string" },
+        "currentLocation": { "type": "object" },
+        "heading": { "type": "number" },
+        "speed": { "type": "number" },
+        "status": { "type": "string" },
+        "seatAvailability": { "type": "string" },
+        "capacity": { "type": "number" },
+        "occupiedSeats": { "type": "number" },
+        "nextStopId": { "type": "string" },
+        "delayMinutes": { "type": "number" },
+        "rideStarted": { "type": "boolean" },
+        "activeRideId": { "type": "string" },
+        "rideStartTime": { "type": "string" },
+        "lastUpdated": { "type": "string" }
+      },
+      "required": ["busNumber", "status"]
+    },
+    "rides": {
+      "title": "Rides",
+      "description": "Live and past driver trips with real GPS tracking data",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "driverUid": { "type": "string" },
+        "driverName": { "type": "string" },
+        "driverPhone": { "type": "string" },
+        "busId": { "type": "string" },
+        "busNumber": { "type": "string" },
+        "routeId": { "type": "string" },
+        "routeName": { "type": "string" },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "status": { "type": "string", "enum": ["running", "completed", "cancelled"] },
+        "currentLocation": { "type": "object" },
+        "speed": { "type": "number" },
+        "heading": { "type": "number" },
+        "lastUpdated": { "type": "string" },
+        "totalDurationMins": { "type": "number" },
+        "totalDistanceKm": { "type": "number" },
+        "avgSpeed": { "type": "number" },
+        "totalStudentsScanned": { "type": "number" }
+      },
+      "required": ["driverUid", "busId", "busNumber", "startTime", "status"]
+    },
+    "attendance": {
+      "title": "Attendance",
+      "description": "Student QR scan boarding records and fee status log at boarding",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentUid": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "rollNumber": { "type": "string" },
+        "department": { "type": "string" },
+        "semester": { "type": "string" },
+        "busNumber": { "type": "string" },
+        "busId": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "boardingLocation": { "type": "string" },
+        "gpsLocation": { "type": "object" },
+        "repUid": { "type": "string" },
+        "repName": { "type": "string" },
+        "feeStatus": { "type": "string" },
+        "feeAmountDue": { "type": "number" },
+        "feeDueDate": { "type": "string" },
+        "studentPhoto": { "type": "string" },
+        "rideId": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["studentUid", "busNumber", "date", "time", "repUid", "feeStatus"]
+    },
+    "busFees": {
+      "title": "Bus Fees",
+      "description": "Student transport fee records and payment history",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentUid": { "type": "string" },
+        "studentName": { "type": "string" },
+        "rollNumber": { "type": "string" },
+        "busNumber": { "type": "string" },
+        "department": { "type": "string" },
+        "semester": { "type": "string" },
+        "amount": { "type": "number" },
+        "status": { "type": "string" },
+        "dueDate": { "type": "string" },
+        "paidDate": { "type": "string" },
+        "remarks": { "type": "string" },
+        "lastUpdatedBy": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["studentId", "status", "amount"]
+    },
+    "routes": {
+      "title": "Routes",
+      "description": "MBITS Bus routes connecting Kothamangalam, Muvattupuzha, Aluva, Ernakulam",
+      "type": "object",
+      "properties": {
+        "routeName": { "type": "string" },
+        "code": { "type": "string" },
+        "color": { "type": "string" },
+        "morningSchedule": { "type": "string" },
+        "eveningSchedule": { "type": "string" },
+        "totalDistanceKm": { "type": "number" },
+        "estimatedTimeMins": { "type": "number" },
+        "stops": { "type": "array" }
+      },
+      "required": ["routeName", "code", "stops"]
+    },
+    "notifications": {
+      "title": "Notifications",
+      "description": "Real-time alerts for students, drivers, and representatives",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "time": { "type": "string" },
+        "type": { "type": "string" },
+        "read": { "type": "boolean" },
+        "targetUser": { "type": "string" },
+        "targetRole": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["title", "message"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "users",
+      "description": "User profiles for students, drivers, representatives, admins"
+    },
+    "buses/{busId}": {
+      "schema": "buses",
+      "description": "Bus tracking records"
+    },
+    "rides/{rideId}": {
+      "schema": "rides",
+      "description": "Active and completed bus rides"
+    },
+    "attendance/{attendanceId}": {
+      "schema": "attendance",
+      "description": "Student boarding attendance records"
+    },
+    "busAttendance/{attendanceId}": {
+      "schema": "attendance",
+      "description": "Legacy/mirror student attendance records"
+    },
+    "busFees/{feeId}": {
+      "schema": "busFees",
+      "description": "Student fee management records"
+    },
+    "routes/{routeId}": {
+      "schema": "routes",
+      "description": "Bus route definitions"
+    },
+    "notifications/{notifId}": {
+      "schema": "notifications",
+      "description": "Alert notifications"
+    }
+  }
+}
